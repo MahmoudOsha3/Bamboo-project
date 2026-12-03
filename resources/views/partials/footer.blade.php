@@ -40,7 +40,7 @@
             <p>{!! __('site.copyright', [
                 'year'   => date('Y'),
                 'brand'  => '<a href="'.route('home').'">'.e(__('site.brand')).'</a>',
-                'studio' => '<a href="#">Opal_WP</a>',
+                'studio' => '<a href="#">Mahmoud Abdelrahim</a>',
             ]) !!}</p>
             <div class="payments" dir="ltr" aria-hidden="true">
                 <span>VISA</span><span>MC</span><span>AMEX</span><span>DISC</span><span>BTC</span><span>PP</span>
