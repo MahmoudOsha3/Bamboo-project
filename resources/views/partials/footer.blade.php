@@ -5,7 +5,7 @@
                 <h4>{{ __('site.f_info') }}</h4>
                 <ul>
                     @foreach ($data['footer']['info'] as $k)
-                        <li><a href="#">{{ __("site.info_links.$k") }}</a></li>
+                        <li><a href="{{ $k === 'home' ? route('home') : ($k === 'contact' ? route('pages.contact') : '#') }}">{{ __("site.info_links.$k") }}</a></li>
                     @endforeach
                 </ul>
             </div>
@@ -31,8 +31,11 @@
 
             <div class="footer-col footer-touch">
                 <h4>{{ __('site.f_touch') }}</h4>
-                <p>{{ __('site.phone') }} <bdi dir="ltr">+(406) 555-0120</bdi><br>{{ __('site.email') }} <bdi dir="ltr">support@example.com</bdi></p>
-                <p class="address">{{ __('site.address') }}</p>
+                <p>
+                    {{ __('site.whatsapp_contact') }}<br>
+                    <a href="https://wa.me/201201955377" target="_blank" rel="noopener noreferrer" dir="ltr">+20 120 195 5377</a>
+                </p>
+                <p class="address"><a href="{{ route('pages.contact') }}">{{ __('site.contact_title') }}</a></p>
             </div>
         </div>
 

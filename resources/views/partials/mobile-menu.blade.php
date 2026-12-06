@@ -11,14 +11,14 @@
     <ul class="drawer-nav">
         @foreach ($navKeys as $key => $hasSub)
             <li class="{{ $hasSub ? 'has-sub' : '' }}">
-                <a href="{{ $key === 'home' ? route('home') : '#' }}" class="{{ $hasSub ? 'js-acc' : '' }}">
+                <a href="{{ $key === 'home' ? route('home') : ($key === 'shop' ? route('shop.index') : ($key === 'contact' ? route('pages.contact') : '#')) }}" class="{{ $hasSub ? 'js-acc' : '' }}">
                     <span>{{ __("site.nav.$key") }}</span>
                     @if ($hasSub)<svg class="i i-xs"><use href="#i-chev-down"/></svg>@endif
                 </a>
                 @if ($hasSub)
                     <ul class="drawer-sub">
                         @foreach (__("site.sub.$key") as $item)
-                            <li><a href="#">{{ $item }}</a></li>
+                            <li><a href="{{ $key === 'shop' ? route('shop.index', ['category' => ['all', 'bamboo', 'decor', 'dinnerware'][$loop->index]]) : ($key === 'pages' && $loop->index === 0 ? route('pages.faq') : ($key === 'pages' && $loop->index === 2 ? route('pages.terms') : '#')) }}">{{ $item }}</a></li>
                         @endforeach
                     </ul>
                 @endif
@@ -28,7 +28,10 @@
 
     <div class="drawer-links">
         <a href="#"><svg class="i"><use href="#i-user"/></svg> {{ __('site.my_account') }}</a>
-        <a href="#"><svg class="i"><use href="#i-bag"/></svg> {{ __('site.cart') }} <span dir="ltr">(<span class="cart-count">{{ $cartCount ?? 0 }}</span>)</span></a>
+        <button class="drawer-cart-link" type="button" data-cart-open aria-controls="cartDrawer" aria-expanded="false">
+            <svg class="i"><use href="#i-bag"/></svg>
+            {{ __('site.cart') }} <span dir="ltr">(<span class="cart-count">{{ $cartData['count'] ?? 0 }}</span>)</span>
+        </button>
     </div>
 
     <div class="drawer-tools">

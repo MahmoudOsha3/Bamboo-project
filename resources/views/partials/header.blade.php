@@ -11,14 +11,14 @@
             <ul>
                 @foreach ($navKeys as $key => $hasSub)
                     <li class="{{ $hasSub ? 'has-sub' : '' }}">
-                        <a href="{{ $key === 'home' ? route('home') : '#' }}" class="{{ $key === 'home' ? 'is-active' : '' }}">
+                        <a href="{{ $key === 'home' ? route('home') : ($key === 'shop' ? route('shop.index') : ($key === 'contact' ? route('pages.contact') : '#')) }}" class="{{ ($key === 'home' && request()->routeIs('home')) || ($key === 'shop' && (request()->routeIs('shop.*') || request()->routeIs('products.*'))) || ($key === 'pages' && (request()->routeIs('pages.faq') || request()->routeIs('pages.terms'))) || ($key === 'contact' && request()->routeIs('pages.contact')) ? 'is-active' : '' }}">
                             <span>{{ __("site.nav.$key") }}</span>
                             @if ($hasSub)<svg class="i i-xs"><use href="#i-chev-down"/></svg>@endif
                         </a>
                         @if ($hasSub)
                             <ul class="sub-menu">
                                 @foreach (__("site.sub.$key") as $item)
-                                    <li><a href="#">{{ $item }}</a></li>
+                                    <li><a href="{{ $key === 'shop' ? route('shop.index', ['category' => ['all', 'bamboo', 'decor', 'dinnerware'][$loop->index]]) : ($key === 'pages' && $loop->index === 0 ? route('pages.faq') : ($key === 'pages' && $loop->index === 2 ? route('pages.terms') : '#')) }}">{{ $item }}</a></li>
                                 @endforeach
                             </ul>
                         @endif
@@ -39,10 +39,10 @@
                 <svg class="i"><use href="#i-user"/></svg>
                 <span>{{ __('site.my_account') }}</span>
             </a>
-            <a class="cart-link" href="#" aria-label="{{ __('site.cart') }}">
+            <button class="cart-link" type="button" data-cart-open aria-label="{{ __('site.cart') }}" aria-controls="cartDrawer" aria-expanded="false">
                 <svg class="i"><use href="#i-bag"/></svg>
-                <span dir="ltr">(<span class="cart-count">{{ $cartCount ?? 0 }}</span>)</span>
-            </a>
+                <span dir="ltr">(<span class="cart-count">{{ $cartData['count'] ?? 0 }}</span>)</span>
+            </button>
         </div>
     </div>
 </header>

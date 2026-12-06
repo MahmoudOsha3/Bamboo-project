@@ -29,7 +29,26 @@
   }
   $('#openMenu').on('click', function () { toggleMenu(true); });
   $('#closeMenu, #drawerOverlay').on('click', function () { toggleMenu(false); });
-  $(document).on('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+      toggleMenu(false);
+      toggleCart(false);
+    }
+  });
+
+  /* ---------------- Cart sidebar ---------------- */
+  var $cartDrawer = $('#cartDrawer');
+  function toggleCart(open) {
+    $body.toggleClass('cart-open', open);
+    $cartDrawer.attr('aria-hidden', !open);
+    $('[data-cart-open]').attr('aria-expanded', open);
+  }
+  $(document).on('click', '[data-cart-open]', function (e) {
+    e.preventDefault();
+    toggleMenu(false);
+    toggleCart(true);
+  });
+  $(document).on('click', '[data-cart-close]', function () { toggleCart(false); });
 
   // accordion inside drawer
   $drawer.on('click', '.js-acc', function (e) {
@@ -68,6 +87,75 @@
   var hero = FadeSlider({ items: '.hero-slide', dots: '.hero-dots button', hoverRoot: '#hero', delay: 6500 });
   $('.hero-dots').on('click', 'button', function () { hero.go(+$(this).data('slide')); });
 
+  /* ---------------- Product image gallery ---------------- */
+  $(document).on('click', '[data-gallery-step]', function () {
+    var $gallery = $(this).closest('[data-gallery-images]');
+    var images = JSON.parse($gallery.attr('data-gallery-images'));
+    var index = Number($gallery.attr('data-gallery-index')) || 0;
+    var nextIndex = (index + Number($(this).data('gallery-step')) + images.length) % images.length;
+
+    $gallery.attr('data-gallery-index', nextIndex);
+    $gallery.find('.product-gallery-main').attr('src', images[nextIndex]);
+    $('#productGalleryCounter').text((nextIndex + 1) + ' / ' + images.length);
+  });
+
+  /* ---------------- Frontend shop filters ---------------- */
+  var $shop = $('[data-shop]');
+  if ($shop.length) {
+    var $grid = $shop.find('[data-shop-grid]');
+    var $cards = $grid.find('[data-product-card]');
+    var $search = $shop.find('[data-shop-search]');
+    var $category = $shop.find('[data-shop-category]');
+    var $sort = $shop.find('[data-shop-sort]');
+    var $price = $shop.find('[data-shop-price]');
+    var $priceOutput = $shop.find('[data-shop-price-output]');
+    var $sale = $shop.find('[data-shop-sale]');
+    var $count = $shop.find('[data-shop-count]');
+    var $empty = $shop.find('[data-shop-empty]');
+    var initialCategory = new URLSearchParams(window.location.search).get('category');
+
+    if (initialCategory && $category.find('option').filter(function () {
+      return this.value === initialCategory;
+    }).length) {
+      $category.val(initialCategory);
+    }
+
+    function updateShop() {
+      var query = $.trim($search.val()).toLocaleLowerCase();
+      var category = $category.val();
+      var maxPrice = Number($price.val());
+      var saleOnly = $sale.is(':checked');
+      var sort = $sort.val();
+      var cards = $cards.get().sort(function (a, b) {
+        var priceDifference = Number(a.dataset.price) - Number(b.dataset.price);
+        if (sort === 'price-asc') return priceDifference;
+        if (sort === 'price-desc') return -priceDifference;
+        if (sort === 'rating') return Number(b.dataset.rating) - Number(a.dataset.rating);
+        return Number(a.dataset.productId) - Number(b.dataset.productId);
+      });
+      var visibleCount = 0;
+
+      $.each(cards, function (_, card) {
+        var $card = $(card);
+        var matches = (!query || card.dataset.search.toLocaleLowerCase().indexOf(query) !== -1)
+          && (category === 'all' || card.dataset.category === category)
+          && Number(card.dataset.price) <= maxPrice
+          && (!saleOnly || card.dataset.discount === '1');
+
+        $grid.append(card);
+        $card.prop('hidden', !matches);
+        if (matches) visibleCount++;
+      });
+
+      $priceOutput.text(maxPrice.toFixed(2) + '$');
+      $count.text($count.data('count-template').replace(':count', visibleCount).replace(':total', cards.length));
+      $empty.prop('hidden', visibleCount !== 0);
+    }
+
+    $shop.on('input change', '[data-shop-search], [data-shop-category], [data-shop-sort], [data-shop-price], [data-shop-sale]', updateShop);
+    updateShop();
+  }
+
   /* ---------------- Toast ---------------- */
   var toastTimer;
   function toast(msg) {
@@ -98,12 +186,35 @@
   });
 
   /* ---------------- Add to cart (AJAX) ---------------- */
+  function refreshCart(res) {
+    $('.cart-count').text(res.count);
+    $('#cartItems').html(res.cartHtml);
+    $('#cartSubtotal').text(res.subtotal + '$');
+  }
+
+  $(document).on('click', '.cart-quantity-action, .cart-remove-action', function () {
+    var $button = $(this);
+    var $item = $button.closest('.cart-item').addClass('is-loading');
+    var $actions = $item.find('button').prop('disabled', true);
+
+    $.post(C.routes.cartUpdate, {
+      product_id: $button.data('id'),
+      action: $button.data('cart-action'),
+    }, null, 'json')
+      .done(refreshCart)
+      .fail(function () { toast(C.i18n.nlError); })
+      .always(function () {
+        $item.removeClass('is-loading');
+        $actions.prop('disabled', false);
+      });
+  });
+
   $(document).on('click', '.add-cart', function () {
     var $btn = $(this).addClass('is-loading');
 
     $.post(C.routes.cart, { product_id: $btn.data('id') }, null, 'json')
       .done(function (res) {
-        $('.cart-count').text(res.count);
+        refreshCart(res);
         toast(res.message);
       })
       .fail(function () { toast(C.i18n.nlError); })

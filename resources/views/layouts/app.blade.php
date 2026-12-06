@@ -1,6 +1,6 @@
 @php($locale = app()->getLocale())
 {{-- key => هل له قائمة فرعية؟ --}}
-@php($navKeys = ['home' => true, 'shop' => true, 'about' => false, 'blog' => true, 'pages' => true, 'contact' => false])
+@php($navKeys = ['home' => true, 'shop' => true, 'pages' => true, 'contact' => false])
 <!DOCTYPE html>
 <html lang="{{ $locale }}" dir="{{ $locale === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
@@ -31,10 +31,24 @@
     @include('partials.topbar')
     @include('partials.header')
     @include('partials.mobile-menu')
+    @include('partials.cart-drawer')
 
     <main>@yield('content')</main>
 
     @include('partials.footer')
+
+    <a
+        class="whatsapp-float"
+        href="https://wa.me/201201955377"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="{{ __('site.whatsapp_contact') }}"
+    >
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 3.5a12 12 0 0 0-10.3 18.2L4 28l6.5-1.7A12 12 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="m11 9 2 4.3-1.7 1.7a12 12 0 0 0 5.7 5.7l1.7-1.7L23 21v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 0 1 6 9.2c0-.8.7-1.5 1.5-1.5H11v1.3Z" fill="currentColor"/>
+        </svg>
+    </a>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -44,6 +58,7 @@
             routes: {
                 newsletter: @json(route('newsletter.subscribe')),
                 cart: @json(route('cart.add')),
+                cartUpdate: @json(route('cart.update')),
             },
             i18n: {
                 lightMode: @json(__('site.light_mode')),

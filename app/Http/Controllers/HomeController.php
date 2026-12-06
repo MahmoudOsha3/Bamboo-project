@@ -11,8 +11,8 @@ class HomeController extends Controller
     public function index()
     {
         return view('home', [
-            'data'      => $this->home->getHomeData(),
-            'cartCount' => $this->home->cartCount(),
+            'data' => $this->home->getHomeData(),
+            'cartData' => $this->home->getCartData(),
         ]);
     }
 }

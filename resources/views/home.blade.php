@@ -13,7 +13,7 @@
                     <p class="eyebrow">{{ __('site.hero_label') }}</p>
                     <h1 class="hero-title">{{ __('site.hero_title') }}</h1>
                     <p class="hero-sub">{{ __('site.hero_sub') }}</p>
-                    <a class="btn" href="#">{{ __('site.view_all') }} <svg class="i i-flip"><use href="#i-arrow"/></svg></a>
+                    <a class="btn" href="{{ route('shop.index') }}">{{ __('site.view_all') }} <svg class="i i-flip"><use href="#i-arrow"/></svg></a>
                 </div>
             </div>
         @endforeach
@@ -56,7 +56,7 @@
             @endforeach
         </div>
 
-        <div class="center"><a class="btn btn-wide" href="#">{{ __('site.see_all_bamboo') }} <svg class="i i-flip"><use href="#i-arrow"/></svg></a></div>
+        <div class="center"><a class="btn btn-wide" href="{{ route('shop.index', ['category' => 'bamboo']) }}">{{ __('site.see_all_bamboo') }} <svg class="i i-flip"><use href="#i-arrow"/></svg></a></div>
     </div>
 </section>
 
@@ -65,14 +65,14 @@
     <div class="container">
         <div class="section-head">
             <h2 class="h-lg">{{ __('site.bestsellers') }}</h2>
-            <a class="link-circle only-desktop" href="#">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a>
+            <a class="link-circle only-desktop" href="{{ route('shop.index') }}">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a>
         </div>
         <div class="product-grid">
             @foreach ($data['bestsellers'] as $p)
                 <x-product-card :p="$p"/>
             @endforeach
         </div>
-        <div class="center only-mobile"><a class="link-circle" href="#">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="center only-mobile"><a class="link-circle" href="{{ route('shop.index') }}">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a></div>
     </div>
 </section>
 
@@ -108,14 +108,14 @@
     <div class="container">
         <div class="section-head">
             <h2 class="h-lg">{{ __('site.popular') }}</h2>
-            <a class="link-circle only-desktop" href="#">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a>
+            <a class="link-circle only-desktop" href="{{ route('shop.index') }}">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a>
         </div>
         <div class="product-grid">
             @foreach ($data['popular'] as $p)
                 <x-product-card :p="$p"/>
             @endforeach
         </div>
-        <div class="center only-mobile"><a class="link-circle" href="#">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="center only-mobile"><a class="link-circle" href="{{ route('shop.index') }}">{{ __('site.shop_all') }} <span><svg class="i i-flip"><use href="#i-arrow"/></svg></span></a></div>
     </div>
 </section>
 
