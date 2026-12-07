@@ -30,10 +30,32 @@ class AdminPagesTest extends TestCase
             ->assertSee('أدوات المائدة')
             ->assertSee('منتج واحد')
             ->assertSee('منتجان')
-            ->assertSee('data-category-search', false)
+            ->assertSee('data-admin-search', false)
             ->assertSee('data-category-create', false)
             ->assertSee('data-category-edit', false)
+            ->assertSee('data-category-delete', false)
+            ->assertSee('data-page-next', false)
             ->assertSee('<dialog', false);
+    }
+
+    public function test_products_page_lists_preview_catalog_and_crud_dialogs(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.products'))
+            ->assertOk()
+            ->assertSee('المنتجات')
+            ->assertSee('5 منتجات')
+            ->assertSee('data-product-create', false)
+            ->assertSee('data-product-edit', false)
+            ->assertSee('data-product-delete', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('name="name_ar"', false)
+            ->assertSee('name="name_en"', false)
+            ->assertSee('data-name-ar=', false)
+            ->assertSee('data-name-en=', false)
+            ->assertSee('ملعقة خيزران بقاعدة شفط', false)
+            ->assertSee('Bamboo Suction Spoon', false)
+            ->assertSee('تأكيد حذف المنتج', false);
     }
 
     public function test_admin_pages_are_available_in_english(): void

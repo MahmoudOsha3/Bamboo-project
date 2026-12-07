@@ -32,7 +32,7 @@
         </span>
     </section>
 
-    <section class="admin-section-card admin-category-card">
+    <section class="admin-section-card admin-category-card" data-admin-list data-page-size="2">
         <div class="admin-category-toolbar">
             <div>
                 <h2>{{ __('site.admin_categories_list_title') }}</h2>
@@ -43,7 +43,7 @@
                     <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/>
                     <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                <input type="search" data-category-search placeholder="{{ __('site.admin_categories_search_placeholder') }}" aria-label="{{ __('site.admin_categories_search') }}">
+                <input type="search" data-admin-search placeholder="{{ __('site.admin_categories_search_placeholder') }}" aria-label="{{ __('site.admin_categories_search') }}">
             </label>
         </div>
 
@@ -60,7 +60,7 @@
                 </thead>
                 <tbody>
                     @foreach ($categories as $category)
-                        <tr data-category-row data-name="{{ $category['name'] }}" data-slug="{{ $category['slug'] }}">
+                        <tr data-admin-row data-category-row data-name="{{ $category['name'] }}" data-slug="{{ $category['slug'] }}">
                             <td>
                                 <span class="admin-category-name">
                                     <span class="admin-category-mark" aria-hidden="true">{{ mb_substr($category['name'], 0, 1) }}</span>
@@ -71,20 +71,33 @@
                             <td>{{ trans_choice('site.admin_product_count', $category['products']) }}</td>
                             <td><span class="admin-status">{{ __('site.admin_categories_active') }}</span></td>
                             <td>
-                                <button class="admin-table-action" type="button" data-category-edit aria-label="{{ __('site.admin_categories_edit') }}: {{ $category['name'] }}">
-                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                        <path d="m14 5 5 5M4 20l4.3-1 10.4-10.4a2.1 2.1 0 0 0-3-3L5.3 16 4 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                    {{ __('site.admin_categories_edit') }}
-                                </button>
+                                <div class="admin-table-actions">
+                                    <button class="admin-table-action" type="button" data-category-edit aria-label="{{ __('site.admin_categories_edit') }}: {{ $category['name'] }}">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="m14 5 5 5M4 20l4.3-1 10.4-10.4a2.1 2.1 0 0 0-3-3L5.3 16 4 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        {{ __('site.admin_categories_edit') }}
+                                    </button>
+                                    <button class="admin-table-action is-danger" type="button" data-category-delete aria-label="{{ __('site.admin_delete_category') }}: {{ $category['name'] }}">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        {{ __('site.admin_delete') }}
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-            <p class="admin-table-empty" data-category-empty hidden>{{ __('site.admin_categories_empty_search') }}</p>
+            <p class="admin-table-empty" data-admin-empty hidden>{{ __('site.admin_categories_empty_search') }}</p>
         </div>
 
+        <nav class="admin-pagination" aria-label="{{ __('site.admin_pagination') }}">
+            <button type="button" data-page-previous>{{ __('site.admin_previous_page') }}</button>
+            <span data-page-status data-template="{{ __('site.admin_page_status', ['current' => ':current', 'total' => ':total']) }}"></span>
+            <button type="button" data-page-next>{{ __('site.admin_next_page') }}</button>
+        </nav>
         <p class="admin-actions-note">{{ __('site.admin_categories_actions_note') }}</p>
     </section>
 
@@ -118,37 +131,33 @@
             </div>
         </form>
     </dialog>
+    @include('admin.partials.delete-modal', [
+        'title' => __('site.admin_delete_category_title'),
+        'prompt' => __('site.admin_delete_category_prompt', ['name' => ':name']),
+    ])
     <p class="admin-toast" data-admin-toast role="status" aria-live="polite" hidden></p>
 @endsection
 
 @push('scripts')
     <script>
         (function () {
-            var search = document.querySelector('[data-category-search]');
             var tableBody = document.querySelector('.admin-table tbody');
             var rows = Array.from(tableBody.querySelectorAll('[data-category-row]'));
-            var emptyMessage = document.querySelector('[data-category-empty]');
             var modal = document.querySelector('[data-category-modal]');
+            var deleteModal = document.querySelector('[data-delete-modal]');
             var form = document.querySelector('[data-category-form]');
             var nameInput = document.querySelector('[data-category-name]');
             var slugInput = document.querySelector('[data-category-slug]');
             var modalTitle = document.querySelector('[data-category-modal-title]');
             var countLabel = document.querySelector('[data-category-count]');
+            var deletePrompt = document.querySelector('[data-delete-prompt]');
             var toast = document.querySelector('[data-admin-toast]');
             var activeRow = null;
+            var rowToDelete = null;
             var toastTimer;
 
-            function filterRows() {
-                var query = search.value.trim().toLocaleLowerCase();
-                var visibleRows = 0;
-
-                rows.forEach(function (row) {
-                    var matches = row.textContent.toLocaleLowerCase().includes(query);
-                    row.hidden = !matches;
-                    if (matches) visibleRows++;
-                });
-
-                emptyMessage.hidden = visibleRows > 0;
+            function updateCategoryCount() {
+                countLabel.textContent = countLabel.dataset.template.replace(':count', rows.length);
             }
 
             function openModal(row) {
@@ -185,8 +194,11 @@
                 var statusCell = document.createElement('td');
                 var status = document.createElement('span');
                 var actionCell = document.createElement('td');
+                var actions = document.createElement('div');
                 var action = document.createElement('button');
+                var deleteAction = document.createElement('button');
 
+                row.setAttribute('data-admin-row', '');
                 row.setAttribute('data-category-row', '');
                 row.dataset.name = name;
                 row.dataset.slug = slug;
@@ -203,15 +215,23 @@
                 action.type = 'button';
                 action.className = 'admin-table-action';
                 action.setAttribute('data-category-edit', '');
+                action.setAttribute('aria-label', @json(__('site.admin_categories_edit')) + ': ' + name);
                 action.textContent = @json(__('site.admin_categories_edit'));
-                actionCell.appendChild(action);
+                deleteAction.type = 'button';
+                deleteAction.className = 'admin-table-action is-danger';
+                deleteAction.setAttribute('data-category-delete', '');
+                deleteAction.setAttribute('aria-label', @json(__('site.admin_delete_category')) + ': ' + name);
+                deleteAction.textContent = @json(__('site.admin_delete'));
+                actions.className = 'admin-table-actions';
+                actions.append(action, deleteAction);
+                actionCell.appendChild(actions);
                 row.append(nameCell, makeCell(slug, 'code'), makeCell(@json(trans_choice('site.admin_product_count', 0))), statusCell, actionCell);
 
                 return row;
             }
 
-            function showToast() {
-                toast.textContent = @json(__('site.admin_category_preview_saved'));
+            function showToast(message) {
+                toast.textContent = message;
                 toast.hidden = false;
                 toast.classList.add('is-visible');
                 window.clearTimeout(toastTimer);
@@ -227,13 +247,39 @@
 
             tableBody.addEventListener('click', function (event) {
                 var editButton = event.target.closest('[data-category-edit]');
-                if (editButton) openModal(editButton.closest('[data-category-row]'));
+                var deleteButton = event.target.closest('[data-category-delete]');
+
+                if (editButton) {
+                    openModal(editButton.closest('[data-category-row]'));
+                } else if (deleteButton) {
+                    rowToDelete = deleteButton.closest('[data-category-row]');
+                    deletePrompt.textContent = deletePrompt.dataset.template.replace(':name', rowToDelete.dataset.name);
+                    deleteModal.showModal();
+                }
             });
 
             document.querySelectorAll('[data-category-close]').forEach(function (button) {
                 button.addEventListener('click', function () {
                     modal.close();
                 });
+            });
+
+            document.querySelector('[data-delete-cancel]').addEventListener('click', function () {
+                deleteModal.close();
+            });
+
+            document.querySelector('[data-delete-confirm]').addEventListener('click', function () {
+                if (!rowToDelete) return;
+
+                rowToDelete.remove();
+                rows = rows.filter(function (row) {
+                    return row !== rowToDelete;
+                });
+                rowToDelete = null;
+                updateCategoryCount();
+                document.dispatchEvent(new Event('admin-table-change'));
+                deleteModal.close();
+                showToast(@json(__('site.admin_category_preview_deleted')));
             });
 
             form.addEventListener('submit', function (event) {
@@ -261,19 +307,18 @@
                     activeRow.querySelector('.admin-category-name strong').textContent = name;
                     activeRow.querySelector('code').textContent = slug;
                     activeRow.querySelector('[data-category-edit]').setAttribute('aria-label', @json(__('site.admin_categories_edit')) + ': ' + name);
+                    activeRow.querySelector('[data-category-delete]').setAttribute('aria-label', @json(__('site.admin_delete_category')) + ': ' + name);
                 } else {
                     var newRow = makeRow(name, slug);
                     tableBody.appendChild(newRow);
                     rows.push(newRow);
-                    countLabel.textContent = countLabel.dataset.template.replace(':count', rows.length);
+                    updateCategoryCount();
                 }
 
-                filterRows();
+                document.dispatchEvent(new Event('admin-table-change'));
                 modal.close();
-                showToast();
+                showToast(activeRow ? @json(__('site.admin_category_preview_updated')) : @json(__('site.admin_category_preview_created')));
             });
-
-            search.addEventListener('input', filterRows);
         })();
     </script>
 @endpush

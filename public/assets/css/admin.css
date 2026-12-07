@@ -175,7 +175,7 @@
   min-height: 52px;
   padding: 0 48px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 8px;
   outline: none;
   background: var(--input-bg);
   color: var(--text);
@@ -469,6 +469,7 @@ a.admin-nav-link:hover,
   height: 38px;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: 10px;
   color: var(--muted);
   transition: background .2s, color .2s;
 }
@@ -563,6 +564,7 @@ a.admin-nav-link:hover,
   min-height: 46px;
   padding: 0 17px;
   border: 1px solid transparent;
+  border-radius: 10px;
   background: var(--btn);
   color: var(--btn-text);
   font: inherit;
@@ -594,6 +596,7 @@ a.admin-nav-link:hover,
   column-gap: 13px;
   padding: 20px;
   border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--bg);
 }
 
@@ -602,6 +605,7 @@ a.admin-nav-link:hover,
   grid-row: span 3;
   width: 42px;
   height: 42px;
+  border-radius: 11px;
   place-items: center;
   background: var(--soft);
   color: var(--brown);
@@ -632,7 +636,9 @@ a.admin-nav-link:hover,
 .admin-section-card {
   margin-top: 22px;
   border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--bg);
+  overflow: hidden;
 }
 
 .admin-section-heading,
@@ -671,6 +677,7 @@ a.admin-nav-link:hover,
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--line);
+  border-radius: 11px;
   color: var(--text);
 }
 
@@ -683,6 +690,7 @@ a.admin-quick-link:hover {
   display: grid;
   width: 38px;
   height: 38px;
+  border-radius: 10px;
   flex: none;
   place-items: center;
   background: var(--soft);
@@ -735,6 +743,7 @@ a.admin-quick-link:hover {
   gap: 14px;
   padding: 16px 20px;
   border: 1px solid var(--line);
+  border-radius: 13px;
   background: var(--bg);
 }
 
@@ -742,6 +751,7 @@ a.admin-quick-link:hover {
   display: grid;
   width: 42px;
   height: 42px;
+  border-radius: 11px;
   flex: none;
   place-items: center;
   background: var(--soft);
@@ -765,6 +775,50 @@ a.admin-quick-link:hover {
   margin-top: 3px;
   color: var(--muted-2);
   font-size: 11px;
+}
+
+.admin-product-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+}
+
+.admin-product-name img,
+.admin-product-placeholder {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--soft);
+  object-fit: cover;
+}
+
+.admin-product-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--brown);
+  font-family: var(--font-head);
+  font-size: 19px;
+}
+
+.admin-product-name strong,
+.admin-product-price {
+  font-size: 12px;
+}
+
+.admin-product-category {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-product-price {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .admin-category-card {
@@ -791,7 +845,7 @@ a.admin-quick-link:hover {
   min-height: 42px;
   padding: 0 38px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 10px;
   outline: none;
   background: var(--input-bg);
   color: var(--text);
@@ -805,6 +859,16 @@ a.admin-quick-link:hover {
 
 .admin-table-wrap {
   overflow-x: auto;
+}
+
+.admin-table tbody tr[hidden] {
+  display: none;
+}
+
+.admin-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .admin-table {
@@ -856,6 +920,7 @@ a.admin-quick-link:hover {
   display: grid;
   width: 34px;
   height: 34px;
+  border-radius: 9px;
   place-items: center;
   background: var(--soft);
   color: var(--brown);
@@ -865,6 +930,7 @@ a.admin-quick-link:hover {
 
 .admin-table code {
   padding: 3px 7px;
+  border-radius: 5px;
   background: var(--soft);
   color: var(--muted);
   font-family: monospace;
@@ -886,6 +952,8 @@ a.admin-quick-link:hover {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
   color: var(--muted-2);
   font: inherit;
   font-size: 11px;
@@ -895,8 +963,18 @@ a.admin-quick-link:hover {
   width: 15px;
 }
 
-.admin-table-action:disabled {
-  cursor: not-allowed;
+.admin-table-action:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.admin-table-action.is-danger {
+  color: #b8423c;
+}
+
+.admin-table-action.is-danger:hover {
+  background: #fff0ef;
+  color: #a52e28;
 }
 
 .admin-table-empty {
@@ -928,6 +1006,7 @@ a.admin-quick-link:hover {
   max-height: min(90vh, 760px);
   padding: 26px;
   border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--bg);
   color: var(--text);
   box-shadow: 0 24px 80px rgba(0, 0, 0, .2);
@@ -961,6 +1040,7 @@ a.admin-quick-link:hover {
   flex: none;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: 10px;
   color: var(--muted);
 }
 
@@ -989,12 +1069,13 @@ a.admin-quick-link:hover {
   font-weight: 600;
 }
 
-.admin-modal-field input {
+.admin-modal-field input,
+.admin-modal-field select {
   width: 100%;
   min-height: 46px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 9px;
   outline: none;
   background: var(--input-bg);
   color: var(--text);
@@ -1018,6 +1099,7 @@ a.admin-quick-link:hover {
   padding: 11px 13px;
   border-inline-start: 2px solid var(--accent);
   background: var(--soft);
+  border-radius: 8px;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
@@ -1034,9 +1116,94 @@ a.admin-quick-link:hover {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
+  border-radius: 10px;
   color: var(--muted);
   font: inherit;
   font-size: 13px;
+}
+
+.admin-confirm-modal {
+  max-width: 440px;
+  text-align: center;
+}
+
+.admin-confirm-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 15px;
+  border-radius: 16px;
+  background: #fff0ef;
+  color: #b8423c;
+  place-items: center;
+}
+
+.admin-confirm-icon svg {
+  width: 26px;
+}
+
+.admin-confirm-modal h2 {
+  font-size: 24px;
+}
+
+.admin-confirm-modal .admin-modal-actions {
+  justify-content: center;
+}
+
+.admin-danger-button {
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid #b8423c;
+  border-radius: 10px;
+  background: #b8423c;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+.admin-danger-button:hover {
+  background: #9f332e;
+  transform: translateY(-1px);
+}
+
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-pagination button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  transition: background .2s, border-color .2s;
+}
+
+.admin-pagination button:not(:disabled):hover {
+  border-color: var(--tan);
+  background: var(--soft);
+}
+
+.admin-pagination button:disabled {
+  color: var(--muted-2);
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.admin-pagination span {
+  min-width: 90px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
 }
 
 .admin-toast {

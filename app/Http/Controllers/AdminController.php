@@ -30,4 +30,19 @@ class AdminController extends Controller
 
         return view('admin.categories', compact('categories'));
     }
+
+    public function products(HomeService $home)
+    {
+        $categoryOptions = collect(self::CATEGORY_KEYS)
+            ->map(fn (string $key) => [
+                'slug' => $key,
+                'name' => __("site.shop_categories.$key"),
+            ])
+            ->all();
+
+        return view('admin.products', [
+            'products' => $home->getProducts(),
+            'categoryOptions' => $categoryOptions,
+        ]);
+    }
 }

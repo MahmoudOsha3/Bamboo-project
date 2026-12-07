@@ -165,6 +165,8 @@ class HomeService
     {
         return [
             'id' => $id, 'img' => $img, 'name' => __("site.products.$key"),
+            'name_ar' => __("site.products.$key", [], 'ar'),
+            'name_en' => __("site.products.$key", [], 'en'),
             'rating' => $rating, 'price' => $price, 'old_price' => $old, 'off' => $off,
             'category' => $category, 'category_name' => __("site.shop_categories.$category"),
             'description' => __("site.product_descriptions.$key"),

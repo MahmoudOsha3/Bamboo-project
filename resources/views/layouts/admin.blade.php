@@ -58,14 +58,13 @@
                     </svg>
                     {{ __('site.admin_categories') }}
                 </a>
-                <span class="admin-nav-link is-disabled" aria-disabled="true">
+                <a class="admin-nav-link {{ request()->routeIs('admin.products') ? 'is-active' : '' }}" href="{{ route('admin.products') }}">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="m4 8 8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
                         <path d="m4 12 8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
                     </svg>
-                    <span>{{ __('site.admin_products') }}</span>
-                    <small>{{ __('site.admin_soon') }}</small>
-                </span>
+                    {{ __('site.admin_products') }}
+                </a>
                 <span class="admin-nav-link is-disabled" aria-disabled="true">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 7.5h16v13H4zM8 7.5V5a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -117,6 +116,7 @@
             </main>
         </div>
     </div>
+    <script src="{{ asset('assets/js/admin.js') }}"></script>
     @stack('scripts')
     <script>
         (function () {

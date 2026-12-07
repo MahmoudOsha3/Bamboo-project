@@ -74,7 +74,7 @@
                     <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </a>
-            <div class="admin-quick-link is-disabled">
+            <a class="admin-quick-link" href="{{ route('admin.products') }}">
                 <span class="admin-quick-link-icon">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="m4 8 8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -83,10 +83,12 @@
                 </span>
                 <span>
                     <strong>{{ __('site.admin_products') }}</strong>
-                    <small>{{ __('site.admin_coming_soon') }}</small>
+                    <small>{{ __('site.admin_quick_products_note') }}</small>
                 </span>
-                <span class="admin-coming-soon-tag">{{ __('site.admin_soon') }}</span>
-            </div>
+                <svg class="admin-quick-link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
         </div>
     </section>
 @endsection

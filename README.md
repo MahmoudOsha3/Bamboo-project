@@ -8,3 +8,11 @@
    - Theme: toggle button in header (saved in localStorage)
 4. Replace public/assets/img/* with your original high-res images (same file names).
 5. Replace HomeService::getHomeData() with real data (Eloquent) when ready.
+
+## Admin UI preview
+
+- `/admin/login` is a visual draft; authentication and admin permissions are not connected.
+- `/admin/dashboard`, `/admin/categories`, and `/admin/products` are preview pages.
+- Category and product forms support create, update, and delete interactions in the current browser session only. Changes are not stored and reset on reload.
+- Product names are entered separately in Arabic and English.
+- Category and product tables use client-side pagination over the preview catalog.
