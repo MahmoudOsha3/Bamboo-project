@@ -206,6 +206,28 @@ class AdminController extends Controller
         ]);
     }
 
+    public function admins()
+    {
+        $roleKeys = ['owner', 'manager', 'catalog-editor', 'order-support'];
+        $admins = [
+            ['id' => 'admin-owner', 'name_ar' => 'محمود عثمان', 'name_en' => 'Mahmoud Othman', 'email' => 'mahmoud@example.test', 'role' => 'owner', 'status' => 'active', 'last_login' => '2026-12-07', 'protected' => true],
+            ['id' => 'admin-2', 'name_ar' => 'نور إبراهيم', 'name_en' => 'Nour Ibrahim', 'email' => 'nour@example.test', 'role' => 'manager', 'status' => 'active', 'last_login' => '2026-12-06', 'protected' => false],
+            ['id' => 'admin-3', 'name_ar' => 'أحمد خالد', 'name_en' => 'Ahmed Khaled', 'email' => 'ahmed@example.test', 'role' => 'manager', 'status' => 'active', 'last_login' => '2026-12-05', 'protected' => false],
+            ['id' => 'admin-4', 'name_ar' => 'سارة محمود', 'name_en' => 'Sara Mahmoud', 'email' => 'sara@example.test', 'role' => 'catalog-editor', 'status' => 'active', 'last_login' => '2026-12-04', 'protected' => false],
+            ['id' => 'admin-5', 'name_ar' => 'عمر حسن', 'name_en' => 'Omar Hassan', 'email' => 'omar@example.test', 'role' => 'order-support', 'status' => 'inactive', 'last_login' => null, 'protected' => false],
+        ];
+        $roles = collect($roleKeys)->mapWithKeys(fn (string $key) => [
+            $key => __("site.admin_role_names.$key"),
+        ])->all();
+
+        return view('admin.admins', [
+            'admins' => $admins,
+            'roles' => $roles,
+            'activeCount' => collect($admins)->where('status', 'active')->count(),
+            'roleCount' => count($roles),
+        ]);
+    }
+
     private function previewOrders(HomeService $home): array
     {
         $products = collect($home->getProducts())->keyBy('id');

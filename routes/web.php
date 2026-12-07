@@ -20,6 +20,7 @@ Route::get('/admin/shipping', [AdminController::class, 'shipping'])->name('admin
 Route::get('/admin/payments', [AdminController::class, 'payments'])->name('admin.payments');
 Route::get('/admin/roles', [AdminController::class, 'roles'])->name('admin.roles');
 Route::get('/admin/settings', [AdminController::class, 'settings'])->name('admin.settings');
+Route::get('/admin/admins', [AdminController::class, 'admins'])->name('admin.admins');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/pages/faq', [PagesController::class, 'faq'])->name('pages.faq');
 Route::get('/pages/terms', [PagesController::class, 'terms'])->name('pages.terms');

@@ -21,6 +21,7 @@ class AdminPagesTest extends TestCase
             ->assertSee(route('admin.payments'), false)
             ->assertSee(route('admin.roles'), false)
             ->assertSee(route('admin.settings'), false)
+            ->assertSee(route('admin.admins'), false)
             ->assertDontSee('إدارة متجرك تبدأ هنا');
     }
 
@@ -148,6 +149,29 @@ class AdminPagesTest extends TestCase
             ->assertSee('لن تُحفظ بعد تحديث الصفحة');
     }
 
+    public function test_admins_page_lists_sample_accounts_with_preview_only_crud(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.admins'))
+            ->assertOk()
+            ->assertSee('المشرفون')
+            ->assertSee('mahmoud@example.test')
+            ->assertSee('nour@example.test')
+            ->assertSee('مالك المتجر')
+            ->assertSee('محرر المنتجات')
+            ->assertSee('حساب المالك')
+            ->assertSee('data-admin-create', false)
+            ->assertSee('data-admin-edit', false)
+            ->assertSee('data-admin-delete', false)
+            ->assertSee('data-admin-search', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('name="name_ar"', false)
+            ->assertSee('name="name_en"', false)
+            ->assertSee('name="email"', false)
+            ->assertDontSee('<option value="owner"', false)
+            ->assertSee('لن يتم إنشاء حساب أو إرسال دعوة');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -199,5 +223,15 @@ class AdminPagesTest extends TestCase
             ->assertSee('Cover image')
             ->assertSee('Live preview')
             ->assertSee('selected files will be lost after reloading');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.admins'))
+            ->assertOk()
+            ->assertSee('Admins')
+            ->assertSee('mahmoud@example.test')
+            ->assertSee('Store owner')
+            ->assertSee('Catalog editor')
+            ->assertSee('Owner account')
+            ->assertSee('no account is created and no invitation is sent');
     }
 }
