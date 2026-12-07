@@ -18,6 +18,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('معاينة تصميم')
             ->assertSee('data-admin-theme-toggle', false)
             ->assertSee(route('admin.shipping'), false)
+            ->assertSee(route('admin.payments'), false)
             ->assertDontSee('إدارة متجرك تبدأ هنا');
     }
 
@@ -94,6 +95,23 @@ class AdminPagesTest extends TestCase
             ->assertSee('ولا يغيّر بيانات فعلية');
     }
 
+    public function test_payments_page_lists_sample_methods_and_transaction_details_modal(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.payments'))
+            ->assertOk()
+            ->assertSee('المدفوعات')
+            ->assertSee('DEMO-PAY-8048')
+            ->assertSee('ORD-1048')
+            ->assertSee('الدفع نقداً عند الاستلام')
+            ->assertSee('بطاقة بنكية')
+            ->assertSee('محفظة إلكترونية')
+            ->assertSee('data-payment-details', false)
+            ->assertSee('data-payment-modal', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('لا توجد عمليات أو معاملات مالية حقيقية');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -117,5 +135,15 @@ class AdminPagesTest extends TestCase
             ->assertSee('27 governorates')
             ->assertSee('Cairo')
             ->assertSee('50.00 EGP');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.payments'))
+            ->assertOk()
+            ->assertSee('Payments')
+            ->assertSee('DEMO-PAY-8048')
+            ->assertSee('Cash collected on delivery')
+            ->assertSee('Bank card')
+            ->assertSee('Mobile wallet')
+            ->assertSee('no real financial transactions');
     }
 }

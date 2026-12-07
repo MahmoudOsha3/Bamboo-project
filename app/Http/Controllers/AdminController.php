@@ -99,6 +99,33 @@ class AdminController extends Controller
         ]);
     }
 
+    public function payments(HomeService $home)
+    {
+        $orders = collect($this->previewOrders($home))->keyBy('number');
+        $paymentDetails = [
+            ['reference' => 'DEMO-PAY-8048', 'order' => 'ORD-1048', 'method' => 'cod', 'status' => 'pending', 'method_detail' => ''],
+            ['reference' => 'DEMO-PAY-8047', 'order' => 'ORD-1047', 'method' => 'card', 'status' => 'paid', 'method_detail' => '•••• 4242'],
+            ['reference' => 'DEMO-PAY-8046', 'order' => 'ORD-1046', 'method' => 'wallet', 'status' => 'paid', 'method_detail' => ''],
+            ['reference' => 'DEMO-PAY-8045', 'order' => 'ORD-1045', 'method' => 'bank_transfer', 'status' => 'pending', 'method_detail' => ''],
+            ['reference' => 'DEMO-PAY-8044', 'order' => 'ORD-1044', 'method' => 'card', 'status' => 'failed', 'method_detail' => '•••• 1881'],
+        ];
+
+        $payments = collect($paymentDetails)->map(function (array $payment) use ($orders): array {
+            $order = $orders->get($payment['order']);
+
+            return array_merge($order, $payment, [
+                'amount' => $order['total'],
+            ]);
+        })->all();
+
+        return view('admin.payments', [
+            'payments' => $payments,
+            'paidCount' => collect($payments)->where('status', 'paid')->count(),
+            'pendingCount' => collect($payments)->where('status', 'pending')->count(),
+            'paidTotal' => collect($payments)->where('status', 'paid')->sum('amount'),
+        ]);
+    }
+
     private function previewOrders(HomeService $home): array
     {
         $products = collect($home->getProducts())->keyBy('id');

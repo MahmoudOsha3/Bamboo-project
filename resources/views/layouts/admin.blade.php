@@ -79,6 +79,13 @@
                     </svg>
                     {{ __('site.admin_shipping') }}
                 </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.payments') ? 'is-active' : '' }}" href="{{ route('admin.payments') }}">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M3 10h18M7 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    {{ __('site.admin_payments') }}
+                </a>
             </nav>
 
             <div class="admin-sidebar-bottom">

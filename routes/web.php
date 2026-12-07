@@ -17,6 +17,7 @@ Route::get('/admin/categories', [AdminController::class, 'categories'])->name('a
 Route::get('/admin/products', [AdminController::class, 'products'])->name('admin.products');
 Route::get('/admin/orders', [AdminController::class, 'orders'])->name('admin.orders');
 Route::get('/admin/shipping', [AdminController::class, 'shipping'])->name('admin.shipping');
+Route::get('/admin/payments', [AdminController::class, 'payments'])->name('admin.payments');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/pages/faq', [PagesController::class, 'faq'])->name('pages.faq');
 Route::get('/pages/terms', [PagesController::class, 'terms'])->name('pages.terms');

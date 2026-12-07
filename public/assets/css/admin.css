@@ -1046,6 +1046,17 @@ a.admin-quick-link:hover {
   color: #a52e28;
 }
 
+.admin-order-status.is-paid {
+  background: #e8f1e8;
+  color: #446847;
+}
+
+.admin-order-status.is-failed,
+.admin-order-status.is-refunded {
+  background: #f9e9e7;
+  color: #a52e28;
+}
+
 [data-theme='dark'] .admin-order-status {
   background: #403522;
   color: #e4c27f;
@@ -1062,6 +1073,17 @@ a.admin-quick-link:hover {
 }
 
 [data-theme='dark'] .admin-order-status.is-cancelled {
+  background: #432b29;
+  color: #e9aaa4;
+}
+
+[data-theme='dark'] .admin-order-status.is-paid {
+  background: #26382a;
+  color: #b1d1b3;
+}
+
+[data-theme='dark'] .admin-order-status.is-failed,
+[data-theme='dark'] .admin-order-status.is-refunded {
   background: #432b29;
   color: #e9aaa4;
 }
