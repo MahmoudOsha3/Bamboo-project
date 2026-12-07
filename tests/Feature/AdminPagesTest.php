@@ -17,6 +17,7 @@ class AdminPagesTest extends TestCase
             ->assertSee(route('admin.categories'), false)
             ->assertSee('معاينة تصميم')
             ->assertSee('data-admin-theme-toggle', false)
+            ->assertSee(route('admin.shipping'), false)
             ->assertDontSee('إدارة متجرك تبدأ هنا');
     }
 
@@ -73,6 +74,26 @@ class AdminPagesTest extends TestCase
             ->assertSee('لا تمثل عملية شراء فعلية');
     }
 
+    public function test_shipping_page_lists_egyptian_governorates_and_preview_actions(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.shipping'))
+            ->assertOk()
+            ->assertSee('إعدادات الشحن')
+            ->assertSee('27 محافظة')
+            ->assertSee('القاهرة')
+            ->assertSee('Cairo')
+            ->assertSee('50.00 ج.م')
+            ->assertSee('data-shipping-create', false)
+            ->assertSee('data-shipping-edit', false)
+            ->assertSee('data-shipping-delete', false)
+            ->assertSee('name="name_ar"', false)
+            ->assertSee('name="name_en"', false)
+            ->assertSee('name="fee"', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('ولا يغيّر بيانات فعلية');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -88,5 +109,13 @@ class AdminPagesTest extends TestCase
             ->assertSee('Orders')
             ->assertSee('ORD-1048')
             ->assertSee('Illustrative orders, not real purchases');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.shipping'))
+            ->assertOk()
+            ->assertSee('Shipping settings')
+            ->assertSee('27 governorates')
+            ->assertSee('Cairo')
+            ->assertSee('50.00 EGP');
     }
 }

@@ -8,6 +8,36 @@ class AdminController extends Controller
 {
     private const CATEGORY_KEYS = ['bamboo', 'decor', 'dinnerware'];
 
+    private const SHIPPING_GOVERNORATES = [
+        ['slug' => 'cairo', 'name_ar' => 'القاهرة', 'name_en' => 'Cairo', 'fee' => 50],
+        ['slug' => 'giza', 'name_ar' => 'الجيزة', 'name_en' => 'Giza', 'fee' => 55],
+        ['slug' => 'alexandria', 'name_ar' => 'الإسكندرية', 'name_en' => 'Alexandria', 'fee' => 75],
+        ['slug' => 'qalyubia', 'name_ar' => 'القليوبية', 'name_en' => 'Qalyubia', 'fee' => 60],
+        ['slug' => 'beheira', 'name_ar' => 'البحيرة', 'name_en' => 'Beheira', 'fee' => 85],
+        ['slug' => 'kafr-el-sheikh', 'name_ar' => 'كفر الشيخ', 'name_en' => 'Kafr El Sheikh', 'fee' => 90],
+        ['slug' => 'gharbia', 'name_ar' => 'الغربية', 'name_en' => 'Gharbia', 'fee' => 80],
+        ['slug' => 'monufia', 'name_ar' => 'المنوفية', 'name_en' => 'Monufia', 'fee' => 75],
+        ['slug' => 'dakahlia', 'name_ar' => 'الدقهلية', 'name_en' => 'Dakahlia', 'fee' => 85],
+        ['slug' => 'damietta', 'name_ar' => 'دمياط', 'name_en' => 'Damietta', 'fee' => 95],
+        ['slug' => 'port-said', 'name_ar' => 'بورسعيد', 'name_en' => 'Port Said', 'fee' => 100],
+        ['slug' => 'ismailia', 'name_ar' => 'الإسماعيلية', 'name_en' => 'Ismailia', 'fee' => 90],
+        ['slug' => 'suez', 'name_ar' => 'السويس', 'name_en' => 'Suez', 'fee' => 95],
+        ['slug' => 'north-sinai', 'name_ar' => 'شمال سيناء', 'name_en' => 'North Sinai', 'fee' => 150],
+        ['slug' => 'south-sinai', 'name_ar' => 'جنوب سيناء', 'name_en' => 'South Sinai', 'fee' => 170],
+        ['slug' => 'red-sea', 'name_ar' => 'البحر الأحمر', 'name_en' => 'Red Sea', 'fee' => 160],
+        ['slug' => 'matrouh', 'name_ar' => 'مطروح', 'name_en' => 'Matrouh', 'fee' => 155],
+        ['slug' => 'faiyum', 'name_ar' => 'الفيوم', 'name_en' => 'Faiyum', 'fee' => 90],
+        ['slug' => 'beni-suef', 'name_ar' => 'بني سويف', 'name_en' => 'Beni Suef', 'fee' => 95],
+        ['slug' => 'minya', 'name_ar' => 'المنيا', 'name_en' => 'Minya', 'fee' => 110],
+        ['slug' => 'assiut', 'name_ar' => 'أسيوط', 'name_en' => 'Assiut', 'fee' => 120],
+        ['slug' => 'sohag', 'name_ar' => 'سوهاج', 'name_en' => 'Sohag', 'fee' => 130],
+        ['slug' => 'qena', 'name_ar' => 'قنا', 'name_en' => 'Qena', 'fee' => 140],
+        ['slug' => 'luxor', 'name_ar' => 'الأقصر', 'name_en' => 'Luxor', 'fee' => 150],
+        ['slug' => 'aswan', 'name_ar' => 'أسوان', 'name_en' => 'Aswan', 'fee' => 160],
+        ['slug' => 'new-valley', 'name_ar' => 'الوادي الجديد', 'name_en' => 'New Valley', 'fee' => 180],
+        ['slug' => 'sharqia', 'name_ar' => 'الشرقية', 'name_en' => 'Sharqia', 'fee' => 85],
+    ];
+
     public function dashboard(HomeService $home)
     {
         return view('admin.dashboard', [
@@ -59,6 +89,13 @@ class AdminController extends Controller
             'pendingCount' => collect($orders)->where('status', 'pending')->count(),
             'completedCount' => collect($orders)->where('status', 'completed')->count(),
             'completedTotal' => $completedTotal,
+        ]);
+    }
+
+    public function shipping()
+    {
+        return view('admin.shipping', [
+            'governorates' => self::SHIPPING_GOVERNORATES,
         ]);
     }
 

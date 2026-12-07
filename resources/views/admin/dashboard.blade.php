@@ -103,6 +103,22 @@
                     <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </a>
+            <a class="admin-quick-link" href="{{ route('admin.shipping') }}">
+                <span class="admin-quick-link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="7.5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="17.5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>{{ __('site.admin_shipping') }}</strong>
+                    <small>{{ __('site.admin_quick_shipping_note') }}</small>
+                </span>
+                <svg class="admin-quick-link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
         </div>
     </section>
 @endsection
