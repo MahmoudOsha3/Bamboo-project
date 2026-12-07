@@ -1,0 +1,92 @@
+@extends('layouts.admin')
+
+@section('title', __('site.admin_dashboard'))
+
+@section('content')
+    <header class="admin-page-heading">
+        <div>
+            <p class="admin-page-eyebrow">{{ __('site.admin_overview_label') }}</p>
+            <h1>{{ __('site.admin_dashboard_title') }}</h1>
+            <p>{{ __('site.admin_dashboard_description') }}</p>
+        </div>
+        <span class="admin-preview-badge">{{ __('site.admin_preview_badge') }}</span>
+    </header>
+
+    <section class="admin-stats-grid" aria-label="{{ __('site.admin_stats_label') }}">
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m4 8 8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="m4 12 8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="admin-stat-label">{{ __('site.admin_stat_products') }}</span>
+            <strong>{{ $productCount }}</strong>
+            <small>{{ __('site.admin_stat_products_note') }}</small>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 5.5h16M4 12h16M4 18.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="7" cy="5.5" r="1.5" fill="currentColor"/>
+                    <circle cx="7" cy="12" r="1.5" fill="currentColor"/>
+                    <circle cx="7" cy="18.5" r="1.5" fill="currentColor"/>
+                </svg>
+            </span>
+            <span class="admin-stat-label">{{ __('site.admin_stat_categories') }}</span>
+            <strong>{{ $categoryCount }}</strong>
+            <small>{{ __('site.admin_stat_categories_note') }}</small>
+        </article>
+        <article class="admin-stat-card">
+            <span class="admin-stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 7.5h16v13H4zM8 7.5V5a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="admin-stat-label">{{ __('site.admin_stat_orders') }}</span>
+            <strong>—</strong>
+            <small>{{ __('site.admin_stat_orders_note') }}</small>
+        </article>
+    </section>
+
+    <section class="admin-section-card">
+        <div class="admin-section-heading">
+            <div>
+                <h2>{{ __('site.admin_quick_links_title') }}</h2>
+                <p>{{ __('site.admin_quick_links_description') }}</p>
+            </div>
+        </div>
+        <div class="admin-quick-links">
+            <a class="admin-quick-link" href="{{ route('admin.categories') }}">
+                <span class="admin-quick-link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 5.5h16M4 12h16M4 18.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="7" cy="5.5" r="1.5" fill="currentColor"/>
+                        <circle cx="7" cy="12" r="1.5" fill="currentColor"/>
+                        <circle cx="7" cy="18.5" r="1.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>{{ __('site.admin_categories') }}</strong>
+                    <small>{{ __('site.admin_quick_categories_note') }}</small>
+                </span>
+                <svg class="admin-quick-link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <div class="admin-quick-link is-disabled">
+                <span class="admin-quick-link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m4 8 8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="m4 12 8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>{{ __('site.admin_products') }}</strong>
+                    <small>{{ __('site.admin_coming_soon') }}</small>
+                </span>
+                <span class="admin-coming-soon-tag">{{ __('site.admin_soon') }}</span>
+            </div>
+        </div>
+    </section>
+@endsection
