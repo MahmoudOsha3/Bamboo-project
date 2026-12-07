@@ -126,6 +126,69 @@ class AdminController extends Controller
         ]);
     }
 
+    public function roles()
+    {
+        $permissionGroups = [
+            ['key' => 'dashboard', 'permissions' => ['dashboard.view']],
+            ['key' => 'categories', 'permissions' => ['categories.view', 'categories.create', 'categories.update', 'categories.delete']],
+            ['key' => 'products', 'permissions' => ['products.view', 'products.create', 'products.update', 'products.delete']],
+            ['key' => 'orders', 'permissions' => ['orders.view', 'orders.create', 'orders.update', 'orders.delete']],
+            ['key' => 'shipping', 'permissions' => ['shipping.view', 'shipping.create', 'shipping.update', 'shipping.delete']],
+            ['key' => 'payments', 'permissions' => ['payments.view']],
+            ['key' => 'roles', 'permissions' => ['roles.view', 'roles.create', 'roles.update', 'roles.delete']],
+        ];
+        $allPermissions = collect($permissionGroups)->pluck('permissions')->flatten()->all();
+        $roles = [
+            [
+                'id' => 'owner',
+                'name_ar' => 'مالك المتجر',
+                'name_en' => 'Store owner',
+                'description_ar' => 'صلاحية كاملة لإدارة المتجر ولوحة التحكم.',
+                'description_en' => 'Full access to the store and admin workspace.',
+                'member_count' => 1,
+                'permissions' => $allPermissions,
+                'system' => true,
+            ],
+            [
+                'id' => 'manager',
+                'name_ar' => 'مدير المتجر',
+                'name_en' => 'Store manager',
+                'description_ar' => 'إدارة العمليات اليومية ومتابعة الطلبات.',
+                'description_en' => 'Manage daily operations and review orders.',
+                'member_count' => 2,
+                'permissions' => ['dashboard.view', 'categories.view', 'products.view', 'products.create', 'products.update', 'orders.view', 'orders.update', 'shipping.view', 'payments.view', 'roles.view'],
+                'system' => false,
+            ],
+            [
+                'id' => 'catalog-editor',
+                'name_ar' => 'محرر المنتجات',
+                'name_en' => 'Catalog editor',
+                'description_ar' => 'إدارة المنتجات والتصنيفات فقط.',
+                'description_en' => 'Manage products and categories only.',
+                'member_count' => 2,
+                'permissions' => ['dashboard.view', 'categories.view', 'categories.create', 'categories.update', 'categories.delete', 'products.view', 'products.create', 'products.update', 'products.delete'],
+                'system' => false,
+            ],
+            [
+                'id' => 'order-support',
+                'name_ar' => 'خدمة العملاء',
+                'name_en' => 'Order support',
+                'description_ar' => 'عرض الطلبات وتحديث حالتها ومراجعة الدفع.',
+                'description_en' => 'Review orders, update their status, and view payments.',
+                'member_count' => 3,
+                'permissions' => ['dashboard.view', 'orders.view', 'orders.update', 'payments.view', 'shipping.view'],
+                'system' => false,
+            ],
+        ];
+
+        return view('admin.roles', [
+            'roles' => $roles,
+            'permissionGroups' => $permissionGroups,
+            'memberCount' => collect($roles)->sum('member_count'),
+            'permissionCount' => count($allPermissions),
+        ]);
+    }
+
     private function previewOrders(HomeService $home): array
     {
         $products = collect($home->getProducts())->keyBy('id');

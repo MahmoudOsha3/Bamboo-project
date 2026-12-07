@@ -19,6 +19,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('data-admin-theme-toggle', false)
             ->assertSee(route('admin.shipping'), false)
             ->assertSee(route('admin.payments'), false)
+            ->assertSee(route('admin.roles'), false)
             ->assertDontSee('إدارة متجرك تبدأ هنا');
     }
 
@@ -112,6 +113,23 @@ class AdminPagesTest extends TestCase
             ->assertSee('لا توجد عمليات أو معاملات مالية حقيقية');
     }
 
+    public function test_roles_page_shows_permission_matrix_and_protected_system_role(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.roles'))
+            ->assertOk()
+            ->assertSee('الأدوار والصلاحيات')
+            ->assertSee('مالك المتجر')
+            ->assertSee('محرر المنتجات')
+            ->assertSee('خدمة العملاء')
+            ->assertSee('data-role-create', false)
+            ->assertSee('data-role-edit', false)
+            ->assertSee('data-role-delete', false)
+            ->assertSee('data-role-permission', false)
+            ->assertSee('تحديد كل الصلاحيات')
+            ->assertSee('لا توجد حسابات مستخدمين أو صلاحيات مطبقة فعلياً');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -145,5 +163,14 @@ class AdminPagesTest extends TestCase
             ->assertSee('Bank card')
             ->assertSee('Mobile wallet')
             ->assertSee('no real financial transactions');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.roles'))
+            ->assertOk()
+            ->assertSee('Roles & permissions')
+            ->assertSee('Store owner')
+            ->assertSee('Catalog editor')
+            ->assertSee('Select all permissions')
+            ->assertSee('User accounts and permissions are not implemented');
     }
 }

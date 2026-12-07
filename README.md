@@ -12,8 +12,9 @@
 ## Admin UI preview
 
 - `/admin/login` is a visual draft; authentication and admin permissions are not connected.
-- `/admin/dashboard`, `/admin/categories`, `/admin/products`, `/admin/orders`, `/admin/shipping`, and `/admin/payments` are preview pages.
+- `/admin/dashboard`, `/admin/categories`, `/admin/products`, `/admin/orders`, `/admin/shipping`, `/admin/payments`, and `/admin/roles` are preview pages.
 - Category and product forms support create, update, and delete interactions in the current browser session only. Changes are not stored and reset on reload.
 - Shipping starts with illustrative Egyptian governorate rates in EGP; create, update, and delete actions are preview-only and reset on reload.
+- Roles and permission assignments are illustrative UI only; role edits do not create user accounts or enforce access control.
 - Product names are entered separately in Arabic and English.
-- Category, product, order, shipping, and payment tables use client-side pagination over preview data. Orders, shipping rates, and payment transactions are illustrative only; checkout, payment processing, and persistence are not enabled.
+- Category, product, order, shipping, payment, and role tables use client-side pagination over preview data. Orders, shipping rates, payment transactions, and role assignments are illustrative only; checkout, payment processing, authentication, and access control are not enabled.
