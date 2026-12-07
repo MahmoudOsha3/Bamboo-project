@@ -58,6 +58,21 @@ class AdminPagesTest extends TestCase
             ->assertSee('تأكيد حذف المنتج', false);
     }
 
+    public function test_orders_page_shows_sample_orders_and_a_details_dialog(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.orders'))
+            ->assertOk()
+            ->assertSee('ORD-1048')
+            ->assertSee('عميل تجريبي 01')
+            ->assertSee('بانتظار التجهيز')
+            ->assertSee('data-order-details', false)
+            ->assertSee('data-admin-list', false)
+            ->assertSee('data-page-next', false)
+            ->assertSee('data-order-modal', false)
+            ->assertSee('لا تمثل عملية شراء فعلية');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -66,5 +81,12 @@ class AdminPagesTest extends TestCase
             ->assertSee('Categories')
             ->assertSee('Bamboo fashion')
             ->assertSee('Home decor');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.orders'))
+            ->assertOk()
+            ->assertSee('Orders')
+            ->assertSee('ORD-1048')
+            ->assertSee('Illustrative orders, not real purchases');
     }
 }

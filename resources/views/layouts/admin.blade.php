@@ -65,13 +65,12 @@
                     </svg>
                     {{ __('site.admin_products') }}
                 </a>
-                <span class="admin-nav-link is-disabled" aria-disabled="true">
+                <a class="admin-nav-link {{ request()->routeIs('admin.orders') ? 'is-active' : '' }}" href="{{ route('admin.orders') }}">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 7.5h16v13H4zM8 7.5V5a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
                     </svg>
-                    <span>{{ __('site.admin_orders') }}</span>
-                    <small>{{ __('site.admin_soon') }}</small>
-                </span>
+                    {{ __('site.admin_orders') }}
+                </a>
             </nav>
 
             <div class="admin-sidebar-bottom">

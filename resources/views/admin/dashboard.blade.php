@@ -44,7 +44,7 @@
                 </svg>
             </span>
             <span class="admin-stat-label">{{ __('site.admin_stat_orders') }}</span>
-            <strong>—</strong>
+            <strong>{{ $orderCount }}</strong>
             <small>{{ __('site.admin_stat_orders_note') }}</small>
         </article>
     </section>
@@ -84,6 +84,20 @@
                 <span>
                     <strong>{{ __('site.admin_products') }}</strong>
                     <small>{{ __('site.admin_quick_products_note') }}</small>
+                </span>
+                <svg class="admin-quick-link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <a class="admin-quick-link" href="{{ route('admin.orders') }}">
+                <span class="admin-quick-link-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7.5h16v13H4zM8 7.5V5a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>
+                    <strong>{{ __('site.admin_orders') }}</strong>
+                    <small>{{ __('site.admin_quick_orders_note') }}</small>
                 </span>
                 <svg class="admin-quick-link-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>

@@ -12,7 +12,7 @@
 ## Admin UI preview
 
 - `/admin/login` is a visual draft; authentication and admin permissions are not connected.
-- `/admin/dashboard`, `/admin/categories`, and `/admin/products` are preview pages.
+- `/admin/dashboard`, `/admin/categories`, `/admin/products`, and `/admin/orders` are preview pages.
 - Category and product forms support create, update, and delete interactions in the current browser session only. Changes are not stored and reset on reload.
 - Product names are entered separately in Arabic and English.
-- Category and product tables use client-side pagination over the preview catalog.
+- Category, product, and order tables use client-side pagination over preview data. Orders and their details are illustrative only; checkout and order persistence are not enabled.
