@@ -189,6 +189,23 @@ class AdminController extends Controller
         ]);
     }
 
+    public function settings()
+    {
+        return view('admin.settings', [
+            'settings' => [
+                'brand_ar' => __('site.brand', [], 'ar'),
+                'brand_en' => __('site.brand', [], 'en'),
+                'hero_label_ar' => __('site.hero_label', [], 'ar'),
+                'hero_label_en' => __('site.hero_label', [], 'en'),
+                'hero_title_ar' => __('site.hero_title', [], 'ar'),
+                'hero_title_en' => __('site.hero_title', [], 'en'),
+                'hero_sub_ar' => __('site.hero_sub', [], 'ar'),
+                'hero_sub_en' => __('site.hero_sub', [], 'en'),
+                'cover_url' => asset('assets/img/hero.jpg'),
+            ],
+        ]);
+    }
+
     private function previewOrders(HomeService $home): array
     {
         $products = collect($home->getProducts())->keyBy('id');

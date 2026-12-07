@@ -20,6 +20,7 @@ class AdminPagesTest extends TestCase
             ->assertSee(route('admin.shipping'), false)
             ->assertSee(route('admin.payments'), false)
             ->assertSee(route('admin.roles'), false)
+            ->assertSee(route('admin.settings'), false)
             ->assertDontSee('إدارة متجرك تبدأ هنا');
     }
 
@@ -130,6 +131,23 @@ class AdminPagesTest extends TestCase
             ->assertSee('لا توجد حسابات مستخدمين أو صلاحيات مطبقة فعلياً');
     }
 
+    public function test_site_settings_page_has_bilingual_branding_and_cover_previews(): void
+    {
+        $this->withSession(['locale' => 'ar'])
+            ->get(route('admin.settings'))
+            ->assertOk()
+            ->assertSee('إعدادات الموقع')
+            ->assertSee('name="brand_ar"', false)
+            ->assertSee('name="brand_en"', false)
+            ->assertSee('name="hero_title_ar"', false)
+            ->assertSee('name="hero_title_en"', false)
+            ->assertSee('data-site-logo', false)
+            ->assertSee('data-site-cover', false)
+            ->assertSee('data-site-preview', false)
+            ->assertSee('data-preview-locale="en"', false)
+            ->assertSee('لن تُحفظ بعد تحديث الصفحة');
+    }
+
     public function test_admin_pages_are_available_in_english(): void
     {
         $this->withSession(['locale' => 'en'])
@@ -172,5 +190,14 @@ class AdminPagesTest extends TestCase
             ->assertSee('Catalog editor')
             ->assertSee('Select all permissions')
             ->assertSee('User accounts and permissions are not implemented');
+
+        $this->withSession(['locale' => 'en'])
+            ->get(route('admin.settings'))
+            ->assertOk()
+            ->assertSee('Site settings')
+            ->assertSee('Site name in Arabic')
+            ->assertSee('Cover image')
+            ->assertSee('Live preview')
+            ->assertSee('selected files will be lost after reloading');
     }
 }
