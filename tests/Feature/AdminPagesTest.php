@@ -15,8 +15,10 @@ class AdminPagesTest extends TestCase
             ->assertSee('5')
             ->assertSee('3')
             ->assertSee(route('admin.categories'), false)
-            ->assertSee('معاينة تصميم')
+            ->assertDontSee('معاينة تصميم')
             ->assertSee('data-admin-theme-toggle', false)
+            ->assertSee('data-admin-preferences-toggle', false)
+            ->assertSee('data-admin-preferences-menu', false)
             ->assertSee(route('admin.shipping'), false)
             ->assertSee(route('admin.payments'), false)
             ->assertSee(route('admin.roles'), false)
@@ -129,7 +131,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('data-role-delete', false)
             ->assertSee('data-role-permission', false)
             ->assertSee('تحديد كل الصلاحيات')
-            ->assertSee('لا توجد حسابات مستخدمين أو صلاحيات مطبقة فعلياً');
+            ->assertSee('تغييرات الأدوار مؤقتة، والحسابات والصلاحيات غير مفعلة فعلياً.');
     }
 
     public function test_site_settings_page_has_bilingual_branding_and_cover_previews(): void
@@ -146,7 +148,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('data-site-cover', false)
             ->assertSee('data-site-preview', false)
             ->assertSee('data-preview-locale="en"', false)
-            ->assertSee('لن تُحفظ بعد تحديث الصفحة');
+            ->assertSee('لن تُحفظ التغييرات أو الملفات المختارة بعد تحديث الصفحة.');
     }
 
     public function test_admins_page_lists_sample_accounts_with_preview_only_crud(): void
@@ -213,7 +215,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('Store owner')
             ->assertSee('Catalog editor')
             ->assertSee('Select all permissions')
-            ->assertSee('User accounts and permissions are not implemented');
+            ->assertSee('Role changes are temporary; accounts and permissions are not active.');
 
         $this->withSession(['locale' => 'en'])
             ->get(route('admin.settings'))
@@ -222,7 +224,7 @@ class AdminPagesTest extends TestCase
             ->assertSee('Site name in Arabic')
             ->assertSee('Cover image')
             ->assertSee('Live preview')
-            ->assertSee('selected files will be lost after reloading');
+            ->assertSee('Changes and selected files will be lost after reloading.');
 
         $this->withSession(['locale' => 'en'])
             ->get(route('admin.admins'))

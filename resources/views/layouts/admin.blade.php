@@ -111,7 +111,6 @@
             </nav>
 
             <div class="admin-sidebar-bottom">
-                <span class="admin-preview-badge">{{ __('site.admin_preview_badge') }}</span>
                 <a class="admin-store-link" href="{{ route('home') }}">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 10V20h16V10M3 4h18l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0l1-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -131,19 +130,34 @@
                     </span>
                 </div>
                 <div class="admin-topbar-actions">
-                    <span class="admin-topbar-note">{{ __('site.admin_preview_badge') }}</span>
-                    <button class="admin-theme-toggle" type="button" data-admin-theme-toggle aria-label="{{ __('site.dark_mode') }}">
-                        <svg class="admin-theme-icon-light" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
-                            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                        <svg class="admin-theme-icon-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <a class="admin-login-language" href="{{ route('locale.switch', $locale === 'ar' ? 'en' : 'ar') }}">
-                        {{ __('site.language') }}
-                    </a>
+                    <div class="admin-preferences" data-admin-preferences>
+                        <button class="admin-preferences-toggle" type="button" data-admin-preferences-toggle aria-label="{{ __('site.admin_display_options') }}" aria-expanded="false" aria-controls="admin-preferences-menu">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 7h9m4 0h3M4 17h3m4 0h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <circle cx="15" cy="7" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+                                <circle cx="9" cy="17" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+                            </svg>
+                        </button>
+                        <div class="admin-preferences-menu" id="admin-preferences-menu" data-admin-preferences-menu hidden>
+                            <button class="admin-preferences-item" type="button" data-admin-theme-toggle aria-label="{{ __('site.dark_mode') }}">
+                                <svg class="admin-theme-icon-light" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <svg class="admin-theme-icon-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                                <span data-admin-theme-label>{{ __('site.dark_mode') }}</span>
+                            </button>
+                            <a class="admin-preferences-item" href="{{ route('locale.switch', $locale === 'ar' ? 'en' : 'ar') }}">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <span>{{ __('site.language') }}</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -158,13 +172,39 @@
         (function () {
             var toggle = document.querySelector('[data-admin-theme-toggle]');
             var root = document.documentElement;
+            var preferences = document.querySelector('[data-admin-preferences]');
+            var preferencesToggle = document.querySelector('[data-admin-preferences-toggle]');
+            var preferencesMenu = document.querySelector('[data-admin-preferences-menu]');
 
             function updateThemeLabel() {
                 var dark = root.getAttribute('data-theme') === 'dark';
-                toggle.setAttribute('aria-label', dark ? @json(__('site.light_mode')) : @json(__('site.dark_mode')));
+                var label = dark ? @json(__('site.light_mode')) : @json(__('site.dark_mode'));
+                toggle.setAttribute('aria-label', label);
+                toggle.querySelector('[data-admin-theme-label]').textContent = label;
             }
 
             updateThemeLabel();
+            preferencesToggle.addEventListener('click', function () {
+                var isOpen = preferencesToggle.getAttribute('aria-expanded') === 'true';
+                preferencesToggle.setAttribute('aria-expanded', String(!isOpen));
+                preferencesMenu.hidden = isOpen;
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!preferences.contains(event.target)) {
+                    preferencesToggle.setAttribute('aria-expanded', 'false');
+                    preferencesMenu.hidden = true;
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !preferencesMenu.hidden) {
+                    preferencesMenu.hidden = true;
+                    preferencesToggle.setAttribute('aria-expanded', 'false');
+                    preferencesToggle.focus();
+                }
+            });
+
             toggle.addEventListener('click', function () {
                 var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
                 root.setAttribute('data-theme', theme);

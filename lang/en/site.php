@@ -112,7 +112,6 @@ return [
     'admin_products' => 'Products',
     'admin_orders' => 'Orders',
     'admin_soon' => 'Soon',
-    'admin_preview_badge' => 'Design preview',
     'admin_view_store' => 'Back to store',
     'admin_user_name' => 'Store manager',
     'admin_user_role' => 'Admin workspace',
@@ -351,7 +350,7 @@ return [
     'admin_roles_delete_title' => 'Confirm role deletion',
     'admin_roles_delete_prompt' => 'Are you sure you want to delete “:name” from the preview?',
     'admin_roles_system_protected' => 'This is a system role and cannot be edited or deleted in the preview.',
-    'admin_roles_preview_note' => 'Role management is a design preview only. User accounts and permissions are not implemented.',
+    'admin_roles_preview_note' => 'Role changes are temporary; accounts and permissions are not active.',
     'admin_settings' => 'Site settings',
     'admin_quick_settings_note' => 'Update your site name, logo, and cover',
     'admin_settings_title' => 'Site settings',
@@ -388,7 +387,7 @@ return [
     'admin_settings_file_type_error' => 'This file type is not supported.',
     'admin_settings_file_size_error' => 'The file exceeds the allowed size.',
     'admin_settings_preview_saved' => 'Settings preview updated only; changes were not saved permanently.',
-    'admin_settings_preview_note' => 'This is a design preview. Changes and selected files will be lost after reloading.',
+    'admin_settings_preview_note' => 'Changes and selected files will be lost after reloading.',
     'admin_admins' => 'Admins',
     'admin_quick_admins_note' => 'View and manage admin accounts',
     'admin_admins_title' => 'Admins',
@@ -457,6 +456,7 @@ return [
     'dark_mode' => 'Dark mode',
     'light_mode' => 'Light mode',
     'language' => 'العربية',
+    'admin_display_options' => 'Display options',
 
     // hero
     'hero_label' => 'Made by heritage artisans',

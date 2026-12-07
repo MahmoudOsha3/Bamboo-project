@@ -9,7 +9,6 @@
             <h1>{{ __('site.admin_dashboard_title') }}</h1>
             <p>{{ __('site.admin_dashboard_description') }}</p>
         </div>
-        <span class="admin-preview-badge">{{ __('site.admin_preview_badge') }}</span>
     </header>
 
     <section class="admin-stats-grid" aria-label="{{ __('site.admin_stats_label') }}">

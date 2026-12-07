@@ -9,7 +9,6 @@
             <h1>{{ __('site.admin_payments_title') }}</h1>
             <p>{{ __('site.admin_payments_description') }}</p>
         </div>
-        <span class="admin-preview-badge">{{ __('site.admin_preview_badge') }}</span>
     </header>
 
     <section class="admin-stats-grid admin-orders-stats" aria-label="{{ __('site.admin_payments_summary') }}">
